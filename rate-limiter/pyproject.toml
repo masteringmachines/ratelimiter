@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rate-limiter"
+version = "0.1.0"
+description = "Pluggable rate limiting for Flask — three algorithms, two backends, RFC-compliant headers"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["flask>=3.0"]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0"]
+dev   = ["pytest>=7.0", "flask>=3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

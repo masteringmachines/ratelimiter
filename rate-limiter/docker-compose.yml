@@ -1,0 +1,12 @@
+# Spins up Redis for local testing of the Redis backend.
+# Usage: docker compose up -d
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 3
