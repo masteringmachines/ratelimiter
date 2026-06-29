@@ -59,7 +59,8 @@ class TokenBucketRateLimiter(RateLimiter):
             ttl=int(math.ceil(self._full_refill_time)) + 1,
         )
 
-        remaining = int(math.floor(tokens))
+      # FIX: clamp to 0 — float drift can produce values like -1e-10
+remaining = max(0, int(math.floor(tokens)))
         # Time until bucket has at least 1 token again
         if allowed or tokens >= 1.0:
             retry_after = 0
